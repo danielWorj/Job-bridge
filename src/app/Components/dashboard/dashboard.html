@@ -1,0 +1,274 @@
+ <div class="dashboard-container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1>👋 Bienvenue, Jean Dupont !</h1>
+            <p>Votre profil est optimisé à 78%. Continuez à améliorer votre CV pour augmenter vos chances d'être recruté.</p>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Stats Cards -->
+            <div class="card-custom stats-card">
+                <div class="stat-icon purple">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <div class="stat-value">24</div>
+                <div class="stat-label">Candidatures envoyées</div>
+            </div>
+
+            <div class="card-custom stats-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="stat-value">156</div>
+                <div class="stat-label">Vues de profil</div>
+            </div>
+
+            <div class="card-custom stats-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div class="stat-value">8</div>
+                <div class="stat-label">Entretiens programmés</div>
+            </div>
+
+            <div class="card-custom stats-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-value">12</div>
+                <div class="stat-label">Offres correspondantes</div>
+            </div>
+
+            <!-- CV Analysis -->
+            <div class="card-custom cv-analysis">
+                <div class="card-header-custom">
+                    <h3 class="card-title">
+                        <i class="fas fa-robot"></i>
+                        Analyse IA de votre CV
+                    </h3>
+                    <button class="btn btn-outline-primary">Réanalyser</button>
+                </div>
+                <div class="cv-score-container">
+                    <div class="cv-score-circle">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="#e5e7eb" stroke-width="8"/>
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="#5B4FE5" stroke-width="8" 
+                                    stroke-dasharray="339.29" stroke-dashoffset="67.86" 
+                                    transform="rotate(-90 60 60)" stroke-linecap="round"/>
+                        </svg>
+                        <div class="score-text">
+                            <div class="score-number">78%</div>
+                            <div class="score-label">Score CV</div>
+                        </div>
+                    </div>
+                    <div class="cv-improvements">
+                        <h5 style="font-size: 16px; font-weight: 600; margin-bottom: 15px;">Points à améliorer :</h5>
+                        <div class="improvement-item">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Ajoutez 3-5 compétences techniques supplémentaires</span>
+                        </div>
+                        <div class="improvement-item">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Détaillez vos réalisations avec des chiffres</span>
+                        </div>
+                        <div class="improvement-item">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Mettez à jour votre photo de profil</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card-custom quick-actions">
+                <h3 class="card-title" style="margin-bottom: 20px;">
+                    <i class="fas fa-bolt"></i>
+                    Actions rapides
+                </h3>
+                <button class="action-button">
+                    <div class="action-icon">
+                        <i class="fas fa-file-upload"></i>
+                    </div>
+                    <div class="action-text">
+                        <h4>Optimiser mon CV</h4>
+                        <p>IA analyse et suggestions</p>
+                    </div>
+                </button>
+                <button class="action-button">
+                    <div class="action-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="action-text">
+                        <h4>Trouver des offres</h4>
+                        <p>Basé sur votre profil</p>
+                    </div>
+                </button>
+                <button class="action-button">
+                    <div class="action-icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <div class="action-text">
+                        <h4>Préparer entretien</h4>
+                        <p>Simulation avec IA</p>
+                    </div>
+                </button>
+                <button class="action-button">
+                    <div class="action-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="action-text">
+                        <h4>Lettre de motivation</h4>
+                        <p>Générée par IA</p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Recent Applications -->
+            <div class="card-custom recent-applications">
+                <div class="card-header-custom">
+                    <h3 class="card-title">
+                        <i class="fas fa-clock"></i>
+                        Candidatures récentes
+                    </h3>
+                    <a href="#" style="color: #5B4FE5; text-decoration: none; font-size: 14px;">Voir tout</a>
+                </div>
+                @for (c of listCandidature(); track $index) {
+                  <div class="application-item">
+                    <div class="company-logo-mini">{{c.offre.entreprise.charAt(0)}}</div>
+                    <div class="application-info">
+                        <h4>{{c.offre.intitule}}</h4>
+                        <p>{{c.offre.entreprise}} • {{c.offre.localisation}} • Postulé le : {{c.localDate}}</p>
+                    </div>
+                    <span class="status-badge status-interview">Entretien</span>
+                </div>
+
+                <div class="application-item">
+                <div class="company-logo-mini">{{c.offre.entreprise.charAt(0)}}</div>
+                <div class="application-info">
+                    <h4>{{c.offre.intitule}}</h4>
+                    <p>{{c.offre.entreprise}} • {{c.offre.localisation}} • Postulé le : {{c.localDate}}</p>
+                </div>
+                <span class="status-badge" 
+                      [ngClass]="{
+                        'status-interview': c.status.intitule === 'Entretien',
+                        'status-pending': c.status.intitule === 'En Attente',
+                        'status-rejected': c.status.intitule === 'Refuse'
+                      }">
+                  {{c.status.intitule}}
+                </span>
+              </div>
+                }
+               
+            </div>
+
+            <!-- Match Score -->
+            <div class="card-custom match-score">
+                <h3 class="card-title" style="margin-bottom: 20px;">
+                    <i class="fas fa-chart-line"></i>
+                    Score de compatibilité
+                </h3>
+                <div class="match-item">
+                    <span class="match-label">Compétences</span>
+                    <div class="match-bar">
+                        <div class="match-fill" style="width: 85%;"></div>
+                    </div>
+                    <span class="match-percentage">85%</span>
+                </div>
+                <div class="match-item">
+                    <span class="match-label">Expérience</span>
+                    <div class="match-bar">
+                        <div class="match-fill" style="width: 72%;"></div>
+                    </div>
+                    <span class="match-percentage">72%</span>
+                </div>
+                <div class="match-item">
+                    <span class="match-label">Formation</span>
+                    <div class="match-bar">
+                        <div class="match-fill" style="width: 90%;"></div>
+                    </div>
+                    <span class="match-percentage">90%</span>
+                </div>
+                <div class="match-item">
+                    <span class="match-label">Localisation</span>
+                    <div class="match-bar">
+                        <div class="match-fill" style="width: 65%;"></div>
+                    </div>
+                    <span class="match-percentage">65%</span>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="card-custom recommendations">
+                <div class="card-header-custom">
+                    <h3 class="card-title">
+                        <i class="fas fa-magic"></i>
+                        Offres recommandées par IA
+                    </h3>
+                    <a href="#" style="color: #5B4FE5; text-decoration: none; font-size: 14px;">Voir tout</a>
+                </div>
+                <div class="recommendation-grid">
+                    <div class="recommendation-card">
+                        <div class="rec-header">
+                            <div class="rec-logo">I</div>
+                            <div>
+                                <div class="rec-title">Senior React Developer</div>
+                                <div class="rec-company">InnovateTech</div>
+                            </div>
+                        </div>
+                        <span class="rec-match">92% Compatible</span>
+                        <div class="rec-details">
+                            <span><i class="fas fa-map-marker-alt"></i> Paris</span>
+                            <span><i class="fas fa-euro-sign"></i> 50-65K</span>
+                            <span><i class="fas fa-briefcase"></i> CDI</span>
+                        </div>
+                    </div>
+                    <div class="recommendation-card">
+                        <div class="rec-header">
+                            <div class="rec-logo">W</div>
+                            <div>
+                                <div class="rec-title">Full Stack Engineer</div>
+                                <div class="rec-company">WebForce</div>
+                            </div>
+                        </div>
+                        <span class="rec-match">88% Compatible</span>
+                        <div class="rec-details">
+                            <span><i class="fas fa-map-marker-alt"></i> Lyon</span>
+                            <span><i class="fas fa-euro-sign"></i> 45-55K</span>
+                            <span><i class="fas fa-briefcase"></i> CDI</span>
+                        </div>
+                    </div>
+                    <div class="recommendation-card">
+                        <div class="rec-header">
+                            <div class="rec-logo">D</div>
+                            <div>
+                                <div class="rec-title">Frontend Developer</div>
+                                <div class="rec-company">DigitalCorp</div>
+                            </div>
+                        </div>
+                        <span class="rec-match">85% Compatible</span>
+                        <div class="rec-details">
+                            <span><i class="fas fa-map-marker-alt"></i> Remote</span>
+                            <span><i class="fas fa-euro-sign"></i> 40-50K</span>
+                            <span><i class="fas fa-briefcase"></i> CDI</span>
+                        </div>
+                    </div>
+                    <div class="recommendation-card">
+                        <div class="rec-header">
+                            <div class="rec-logo">S</div>
+                            <div>
+                                <div class="rec-title">JavaScript Developer</div>
+                                <div class="rec-company">StartupHub</div>
+                            </div>
+                        </div>
+                        <span class="rec-match">82% Compatible</span>
+                        <div class="rec-details">
+                            <span><i class="fas fa-map-marker-alt"></i> Marseille</span>
+                            <span><i class="fas fa-euro-sign"></i> 38-48K</span>
+                            <span><i class="fas fa-briefcase"></i> CDI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
